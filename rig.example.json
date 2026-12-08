@@ -1,0 +1,29 @@
+{
+  "order": [
+    "HOME-GPU",
+    "LAB-GPU"
+  ],
+  "target": "LAB-GPU",
+  "hosts": {
+    "HOME-GPU": {
+      "label": "HOME-GPU",
+      "user": "me",
+      "hostname": "DESKTOP-GPU",
+      "last_address": "192.0.2.10",
+      "root": "E:\\XRE_InstantHMR_Quest3",
+      "clone_from": "E:\\XRE_InstantHMR"
+    },
+    "LAB-GPU": {
+      "label": "LAB-GPU",
+      "user": "me",
+      "hostname": "LAPTOP-GPU",
+      "last_address": "192.0.2.11",
+      "root": "C:\\XRE_InstantHMR_Quest3",
+      "clone_from": "C:\\XRE_InstantHMR"
+    }
+  },
+  "refine": {
+    "root": "D:\\XRE_Refine",
+    "host": "LAB-GPU"
+  }
+}

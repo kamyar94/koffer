@@ -1,0 +1,9 @@
+# Kokoro speech for RTX 50 GPUs (compute capability 12.0), such as KBSATUCR's RTX 5070 Ti. The image's own PyTorch,
+# 2.8.0+cu126, has no GPU kernels for them ("CUDA error: no kernel image is available for execution on the device",
+# 2026-12-07). The same PyTorch version built for CUDA 12.8 has them; it comes from PyTorch's own package index (its
+# NVIDIA libraries from NVIDIA's). Downloads are kept in a build cache, so a build cut short goes on from there.
+FROM ghcr.io/remsky/kokoro-fastapi-gpu:latest
+ENV UV_HTTP_TIMEOUT=300
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install --python /app/.venv/bin/python --index-url https://download.pytorch.org/whl/cu128 "torch==2.8.0+cu128" \
+ && /app/.venv/bin/python -c "import torch; print('torch', torch.__version__, torch.version.cuda)"
